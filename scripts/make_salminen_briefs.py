@@ -22,8 +22,8 @@ Every number is read from the committed artifacts
 ``data/derived/f1/overcut_feasibility.csv`` and
 ``data/derived/f1/d1_defence.csv``. Nothing here is typed.
 
-Writes ``outreach/overcut_feasibility_brief.pdf`` and
-``outreach/d1_defence_brief.pdf``.
+Writes ``briefs/overcut_feasibility_brief.pdf`` and
+``briefs/d1_defence_brief.pdf``.
 
 Usage (offline, from the repo root)::
 
@@ -49,7 +49,7 @@ from src.reporting.brief import Brief  # noqa: E402
 
 OVERCUT = F1_DERIVED_DIR / "overcut_feasibility.csv"
 D1 = F1_DERIVED_DIR / "d1_defence.csv"
-OUT_DIR = REPO_ROOT / "outreach"
+OUT_DIR = REPO_ROOT / "briefs"
 
 REPO_URL = "github.com/mohammedmedjadj/Motorsport-Strategy-Lab"
 CONCEPT_DOI = "10.5281/zenodo.22726130"
@@ -270,7 +270,7 @@ def overcut_brief(facts: dict) -> Path:
             "Subject": "D2 feasibility across Formula 1 degradation slopes",
             "Creator": "scripts/make_salminen_briefs.py",
             # No CreationDate, for the reason given in
-            # scripts/make_outreach_brief.py: it is the only byte that moves
+            # scripts/make_pit_loss_brief.py: it is the only byte that moves
             # between runs, and a timestamp is not information about the brief.
             "CreationDate": None,
         },

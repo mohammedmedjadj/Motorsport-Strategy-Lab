@@ -21,7 +21,7 @@
   <a href="paper/main.tex">Paper</a> ·
   <a href="docs/full-readme.md">Full documentation</a> ·
   <a href="reports/">98 reports</a> ·
-  <a href="outreach/">Open questions</a> ·
+  <a href="briefs/">Briefs</a> ·
   <a href="https://doi.org/10.5281/zenodo.22726130">DOI</a>
 </p>
 
@@ -38,6 +38,22 @@ between races anyway. Held to each team's own next stop, a planner stops within 
 laps of the real pit wall — but so does a rule that uses no fitted quantity, so
 the agreement comes from the horizon. What the stops do reveal is the compound
 difference the fitted slopes miss.
+
+## The paper
+
+[**What Formula 1 pit stops reveal about tyre compounds that public lap times do not**](paper/main.tex)
+
+Tyre-degradation slopes fitted to public lap times barely separate the dry
+compounds: inside a stint the fuel burned nearly cancels the tyre's wear. The
+pit stops teams made do better. Read as a replacement decision, the lap a team
+chose implies a ratio of the new tyre's wear rate to the old one's, and that
+ratio follows compound hardness in both directions (0.73 to a harder compound,
+1.74 to a softer one), on the expected side for 79% of decisions against 48%
+for the fitted slopes and 64% once each compound has its own baseline pace.
+The analysis is exploratory, and the split by direction has been added to a
+[prospective test](paper/prospective_protocol.md) on the 2027 season.
+
+The rest of this page describes the whole project the paper comes from.
 
 ---
 
@@ -163,7 +179,7 @@ data/derived/ every committed artifact, one directory per series
 reports/      94 documents, one branch per class, plus figures/ and cross_series/
 paper/        main.tex (no digits) + numbers.tex (generated)
 docs/         the website, and the long README
-outreach/     one-pager, three methodological questions, a ready-to-file FastF1 issue
+briefs/       one-page briefs and the FastF1 bug report this project produced
 demo/         Streamlit app over the real simulators, driven headlessly by tests
 ```
 

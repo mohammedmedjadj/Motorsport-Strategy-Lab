@@ -1,6 +1,6 @@
 """The brief is the one document here that goes to a named researcher.
 
-Unlike the other files in `outreach/`, this one is generated with the numbers already in it, and it was written because Wytze
+Unlike the other files in `briefs/`, this one is generated with the numbers already in it, and it was written because Wytze
 de Vries asked for the correlation data behind Result 2. A stale figure in it
 would be wrong in front of someone who works on exactly this problem.
 
@@ -23,16 +23,16 @@ import pytest
 from tests._pdf import content_digest
 
 REPO = Path(__file__).resolve().parents[1]
-BRIEF = REPO / "outreach" / "pit_loss_rule_brief.pdf"
-GENERATOR = REPO / "scripts" / "make_outreach_brief.py"
+BRIEF = REPO / "briefs" / "pit_loss_rule_brief.pdf"
+GENERATOR = REPO / "scripts" / "make_pit_loss_brief.py"
 
 
 def _module():
     if not GENERATOR.exists():
-        pytest.skip("scripts/make_outreach_brief.py not present")
+        pytest.skip("scripts/make_pit_loss_brief.py not present")
     if str(REPO) not in sys.path:
         sys.path.insert(0, str(REPO))
-    spec = importlib.util.spec_from_file_location("_outreach_brief", GENERATOR)
+    spec = importlib.util.spec_from_file_location("_pit_loss_brief", GENERATOR)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -111,8 +111,8 @@ def test_the_committed_brief_is_not_stale() -> None:
     )
     assert result.returncode == 0, f"the generator failed:\n{result.stderr}"
     assert content_digest(BRIEF) == before, (
-        "outreach/pit_loss_rule_brief.pdf is out of date with the artifacts. "
-        "Run scripts/make_outreach_brief.py and commit the result before "
+        "briefs/pit_loss_rule_brief.pdf is out of date with the artifacts. "
+        "Run scripts/make_pit_loss_brief.py and commit the result before "
         "sending it to anyone."
     )
 

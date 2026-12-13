@@ -108,3 +108,25 @@ horizon-free implied ratio):
 Hypothesis 5 is the one that does not depend on any choice the audit makes, and
 it is the one a reader should weight most. The original hypotheses stand
 unchanged beside these.
+
+## Third amendment, 13 December 2026, before the 2027 season
+
+A reader of the paper pointed out that the split of the implied ratio by the
+direction of the compound change, which now carries the paper's main result,
+was designed after the data were seen and is not part of the test above. It is
+added here, before any race of the 2027 season has been run. It uses the same
+decisions as hypothesis 5 (first stops between two different compounds at
+circuits with linear wear), the frozen models, and the same race-resampling
+bootstrap. It is scored on the 2027 season only, because the four remaining
+2026 races were run before this amendment.
+
+6. **The implied ratio by direction.** Over the 2027 season:
+   (a) for changes to a harder compound, the median implied ratio is below 1,
+   with a 95% interval that excludes 1;
+   (b) for changes to a softer compound, the median implied ratio is above 1;
+   if fewer than 15 such decisions occur, (b) is reported but not scored;
+   (c) the share of decisions whose implied ratio lies on the side of 1 that
+   compound hardness predicts is above one half, with a 95% interval that
+   excludes one half.
+
+The earlier hypotheses stand unchanged beside this one.

@@ -11,9 +11,9 @@ bottom margin, which is a loud failure instead of text silently printed off the
 sheet. And the PDF is written with no CreationDate, which is the only byte that
 would otherwise differ between two builds of identical content.
 
-``scripts/make_outreach_brief.py`` predates this module and keeps its own copy
+``scripts/make_pit_loss_brief.py`` predates this module and keeps its own copy
 of the layout. That is deliberate: its output is compared byte for byte by
-``tests/test_outreach_brief.py``, and refactoring a file under that kind of test
+``tests/test_pit_loss_brief.py``, and refactoring a file under that kind of test
 risks a committed artifact for no gain to the reader. ``tests/test_brief.py``
 checks the two sets of constants still agree, so they cannot drift apart
 quietly.

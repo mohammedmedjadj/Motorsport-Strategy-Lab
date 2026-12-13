@@ -49,7 +49,7 @@ reports where they belong, and only where they led somewhere.
 *Rigour is the price of entry, not the value.* My correction — if this project
 is useless then it is useless — is what redirected the work from more modelling
 to publication, validation and external review. The paper, the site, the
-outreach pack and the DOI route all follow from it.
+briefs and the DOI route all follow from it.
 
 *The figure comparison rule.* My rule — do not compare classes on performance,
 compare like with like, and distinguish classes even in a four-series figure —

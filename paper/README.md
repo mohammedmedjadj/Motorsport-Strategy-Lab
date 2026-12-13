@@ -1,7 +1,7 @@
 # The paper
 
-*Does a tyre-degradation model transfer? What public timing cannot identify,
-and what teams' pit stops reveal.*
+*What Formula 1 pit stops reveal about tyre compounds that public lap times
+do not.*
 
 | file | what it is |
 |---|---|
@@ -110,8 +110,7 @@ one, and it is the single easiest thing for a reviewer to catch.
 
 ## Publication route
 
-**Zenodo is done.** The current release is `v1.3.0`, the state submitted to
-the Wharton Sports Analytics Journal, archived and carried onward into Software
+**Zenodo.** Each release is archived on Zenodo and carried onward into Software
 Heritage and OpenAIRE. `v1.0.0`, `v1.1.0` and `v1.2.0` keep their
 own frozen DOIs, which still resolve; they are simply no longer the ones to cite.
 
@@ -122,7 +121,7 @@ own frozen DOIs, which still resolve; they are simply no longer the ones to cite
 | Record | <https://zenodo.org/records/24246810> |
 
 Which one to use is not a matter of taste. Anything pointing at *the project* —
-the README badge, the site footer, the outreach pack, the paper's data and code
+the README badge, the site footer, the briefs, the paper's data and code
 availability section — takes the concept DOI, so it survives every release. The
 version DOI belongs in a formal citation of the current release, which is what
 [`../CITATION.cff`](../CITATION.cff) carries and what GitHub's *Cite this
@@ -134,7 +133,3 @@ and the concept DOI follows it. Bump `version` and `date-released` in
 `CITATION.cff` and put the new version DOI in its `doi` field and `identifiers`
 list. Nothing else changes, because nothing else names a version.
 
-The three methodological questions in
-[`../outreach/questions.md`](../outreach/questions.md) are the ones I would most
-like a reader to settle, particularly the second, on whether the audit compares
-comparable things.

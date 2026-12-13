@@ -3,7 +3,7 @@
 No project code. Run it against a clean environment:
 
     pip install fastf1
-    python outreach/fastf1_repro.py
+    python briefs/fastf1_repro.py
 
 Expected output: three requested events that did not run in the requested
 season, each returning a different race with only a warning.

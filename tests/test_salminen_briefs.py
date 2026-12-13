@@ -32,8 +32,8 @@ from tests._pdf import content_digest
 REPO = Path(__file__).resolve().parents[1]
 SCRIPT = REPO / "scripts" / "make_salminen_briefs.py"
 BRIEFS = (
-    REPO / "outreach" / "overcut_feasibility_brief.pdf",
-    REPO / "outreach" / "d1_defence_brief.pdf",
+    REPO / "briefs" / "overcut_feasibility_brief.pdf",
+    REPO / "briefs" / "d1_defence_brief.pdf",
 )
 
 
@@ -139,9 +139,9 @@ def test_the_width_guard_refuses_an_overrunning_line() -> None:
     page = Brief("Title", "Subtitle", "Byline")
     page.block("x" * 400)
     with pytest.raises(SystemExit) as raised:
-        page.finish(REPO / "outreach" / "_probe.pdf", {"Title": "probe"})
+        page.finish(REPO / "briefs" / "_probe.pdf", {"Title": "probe"})
     assert "right margin" in str(raised.value)
-    assert not (REPO / "outreach" / "_probe.pdf").exists(), (
+    assert not (REPO / "briefs" / "_probe.pdf").exists(), (
         "the page was written despite overrunning"
     )
 
@@ -154,16 +154,16 @@ def test_the_height_guard_refuses_an_overflowing_page() -> None:
     for _ in range(80):
         page.block("a line of body text")
     with pytest.raises(SystemExit) as raised:
-        page.finish(REPO / "outreach" / "_probe.pdf", {"Title": "probe"})
+        page.finish(REPO / "briefs" / "_probe.pdf", {"Title": "probe"})
     assert "overflows one page" in str(raised.value)
-    assert not (REPO / "outreach" / "_probe.pdf").exists()
+    assert not (REPO / "briefs" / "_probe.pdf").exists()
 
 
 def test_the_layout_constants_have_not_drifted_apart() -> None:
-    """scripts/make_outreach_brief.py keeps its own copy of these.
+    """scripts/make_pit_loss_brief.py keeps its own copy of these.
 
     Deliberately: its output is compared byte for byte by
-    tests/test_outreach_brief.py, and refactoring a file under that kind of
+    tests/test_pit_loss_brief.py, and refactoring a file under that kind of
     test risks a committed artifact for no reader's benefit. The cost is two
     copies of the layout, so they are checked against each other here.
     """
@@ -172,7 +172,7 @@ def test_the_layout_constants_have_not_drifted_apart() -> None:
     sys.path.insert(0, str(REPO))
     from src.reporting import brief as module
 
-    source = (REPO / "scripts" / "make_outreach_brief.py").read_text(
+    source = (REPO / "scripts" / "make_pit_loss_brief.py").read_text(
         encoding="utf-8"
     )
     # Tuple assignment is how half of these are written
@@ -197,12 +197,12 @@ def test_the_layout_constants_have_not_drifted_apart() -> None:
               "LINESPACING", "MARGIN")
     missing = [name for name in shared if name not in found]
     assert not missing, (
-        f"{missing} no longer defined in make_outreach_brief.py, so the two "
+        f"{missing} no longer defined in make_pit_loss_brief.py, so the two "
         "layouts can no longer be compared"
     )
     for name in shared:
         assert getattr(module, name) == found[name], (
             f"{name} is {getattr(module, name)} in src/reporting/brief.py and "
-            f"{found[name]} in scripts/make_outreach_brief.py. The two "
+            f"{found[name]} in scripts/make_pit_loss_brief.py. The two "
             "layouts have drifted apart."
         )

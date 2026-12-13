@@ -94,10 +94,10 @@ EXCLUDED: dict[str, str] = {
         "guard: tests/test_salminen_briefs.py regenerates both on every CI run "
         "and fails if either differs by a byte, so neither can go stale "
         "between refreshes.",
-    "make_outreach_brief.py":
-        "Writes outreach/pit_loss_rule_brief.pdf, which is a document sent to a "
+    "make_pit_loss_brief.py":
+        "Writes briefs/pit_loss_rule_brief.pdf, which is a document sent to a "
         "named person rather than an artifact any model reads. A schedule is "
-        "also the weaker guard here: tests/test_outreach_brief.py regenerates it "
+        "also the weaker guard here: tests/test_pit_loss_brief.py regenerates it "
         "on every CI run and fails if the committed PDF differs by a byte, so it "
         "cannot go stale unnoticed between refreshes.",
 }

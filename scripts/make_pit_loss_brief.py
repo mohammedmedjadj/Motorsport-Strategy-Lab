@@ -10,9 +10,9 @@ Generated, not written, for the same reason the paper is: every quantity here
 comes from a committed artifact. A brief sent to a researcher is the last place
 a stale number should appear.
 
-    python scripts/make_outreach_brief.py
+    python scripts/make_pit_loss_brief.py
 
-Writes outreach/pit_loss_rule_brief.pdf. PDF because it is an email
+Writes briefs/pit_loss_rule_brief.pdf. PDF because it is an email
 attachment; Markdown would be pasted into a body and lose the figure.
 """
 
@@ -36,7 +36,7 @@ from src.reporting import palette  # noqa: E402
 from src.reporting.names import car_class as class_name  # noqa: E402
 from src.reporting.names import circuit as circuit_name  # noqa: E402
 
-OUT = REPO_ROOT / "outreach" / "pit_loss_rule_brief.pdf"
+OUT = REPO_ROOT / "briefs" / "pit_loss_rule_brief.pdf"
 FIGURE = REPO_ROOT / "reports" / "figures" / "r2_pit_loss_rule.png"
 REPO_URL = "github.com/mohammedmedjadj/Motorsport-Strategy-Lab"
 CONCEPT_DOI = "10.5281/zenodo.22726130"
@@ -217,7 +217,7 @@ def main() -> int:
         "Title": "Does the stop decision reduce to the binding constraint?",
         "Author": "Mohammed Reda Medjadj",
         "Subject": "Pit-loss cost and the tyre/fuel boundary across endurance racing",
-        "Creator": "scripts/make_outreach_brief.py",
+        "Creator": "scripts/make_pit_loss_brief.py",
         "CreationDate": None,
     })
     plt.close(fig)

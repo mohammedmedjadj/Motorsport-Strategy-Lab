@@ -68,7 +68,6 @@ GENERAL_POINTERS = [
     "README.md",
     "docs/index.html",
     "paper/main.tex",
-    "outreach/one_pager.md",
 ]
 
 #: Files that explain the difference between the two DOIs, or give a formal

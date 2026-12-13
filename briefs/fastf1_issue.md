@@ -1,7 +1,7 @@
 # FastF1 issue — `get_session()` silently returns a different race
 
 **Status:** ready to file at <https://github.com/theOehrly/Fast-F1/issues>
-**Reproduction:** `outreach/fastf1_repro.py` (self-contained, no project code)
+**Reproduction:** `briefs/fastf1_repro.py` (self-contained, no project code)
 
 ---
 
@@ -40,7 +40,7 @@ print(session.event["EventName"], "|", session.event["Location"])
 
 Monaco 2020 was cancelled. Asking for it returns Monza.
 
-`outreach/fastf1_repro.py` in this repository runs all of these against a clean
+`briefs/fastf1_repro.py` in this repository runs all of these against a clean
 install. Verified output on **fastf1 3.8.3**:
 
 ```
