@@ -1,6 +1,10 @@
 # FastF1 issue — `get_session()` silently returns a different race
 
-**Status:** ready to file at <https://github.com/theOehrly/Fast-F1/issues>
+**Status:** filed on 12 September 2026 as
+[#966](https://github.com/theOehrly/Fast-F1/issues/966). The maintainers replied
+that an `exact_match` parameter for `get_session()` was already on their main
+branch; it was released in FastF1 3.9.0. The text below is the report as filed,
+written against 3.8.3.  
 **Reproduction:** `briefs/fastf1_repro.py` (self-contained, no project code)
 
 ---

@@ -1457,7 +1457,7 @@ Motorsport-Strategy-Lab/
   docs/                 # index.html -- the GitHub Pages site, plus figures/
                         #   kept byte-identical to reports/figures/ by
                         #   tests/test_site.py
-  briefs/             # one-page briefs and the FastF1 bug report
+  briefs/             # one-page briefs and a FastF1 issue report
                         #   with a self-contained reproduction
   reports/              # one branch per modelled class -- see reports/README.md
     figures/            # 9 figures generated from committed artifacts: three

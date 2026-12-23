@@ -11,16 +11,16 @@
   <a href="https://github.com/mohammedmedjadj/Motorsport-Strategy-Lab/actions/workflows/tests.yml"><img src="https://github.com/mohammedmedjadj/Motorsport-Strategy-Lab/actions/workflows/tests.yml/badge.svg" alt="Test suite status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-E10600" alt="License: CC BY-NC-SA 4.0"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-00D9FF" alt="Python 3.11+">
-  <img src="https://img.shields.io/badge/tests-604%20passing-2ea44f" alt="604 tests passing">
+  <img src="https://img.shields.io/badge/tests-586%20passing-2ea44f" alt="586 tests passing">
   <img src="https://img.shields.io/badge/series-F1%20%C2%B7%20WEC%20%C2%B7%20IMSA%20%C2%B7%20ELMS-FFB800" alt="Series: F1, WEC, IMSA, ELMS">
 </p>
 
 <p align="center">
   <a href="https://mohammedmedjadj.github.io/Motorsport-Strategy-Lab/">Website</a> ·
   <a href="https://motorsport-strategy-lab.streamlit.app/">Live demo</a> ·
-  <a href="paper/main.tex">Paper</a> ·
+  <a href="paper/paper.pdf">Paper (PDF)</a> ·
   <a href="docs/full-readme.md">Full documentation</a> ·
-  <a href="reports/">98 reports</a> ·
+  <a href="reports/">128 reports</a> ·
   <a href="briefs/">Briefs</a> ·
   <a href="https://doi.org/10.5281/zenodo.22726130">DOI</a>
 </p>
@@ -32,16 +32,10 @@ classes. Then 1,280 real pit-stop decisions replayed against all of it, three
 rule-of-thumb baselines scored on the same decisions, and confidence intervals
 on every headline.
 
-The within-stint score rarely measures transfer, because inside a stint
-fuel burn nearly cancels tyre wear; measured directly, slope estimates move
-between races anyway. Held to each team's own next stop, a planner stops within a few
-laps of the real pit wall — but so does a rule that uses no fitted quantity, so
-the agreement comes from the horizon. What the stops do reveal is the compound
-difference the fitted slopes miss.
-
 ## The paper
 
-[**What Formula 1 pit stops reveal about tyre compounds that public lap times do not**](paper/main.tex)
+[**What Formula 1 pit stops reveal about tyre compounds that public lap times do not**](paper/paper.pdf)
+(7 pages; [LaTeX source](paper/main.tex))
 
 Tyre-degradation slopes fitted to public lap times barely separate the dry
 compounds: inside a stint the fuel burned nearly cancels the tyre's wear. The
@@ -57,21 +51,25 @@ The rest of this page describes the whole project the paper comes from.
 
 ---
 
-## Three results
+## What else is in the project
 
-<table>
-<tr>
-<td width="33%"><img src="reports/figures/r1_ceiling.png" alt="Measured transfer score against the noise ceiling, F1 and endurance"></td>
-<td width="33%"><img src="reports/figures/r3_audit_bias.png" alt="Model lap minus team lap, per class"></td>
-<td width="33%" valign="middle" align="center"><i>implied wear ratio:<br>0.73 to a harder compound<br>1.74 to a softer one<br>fitted: 1.02 and 0.87</i></td>
-</tr>
-<tr>
-<td valign="top"><b>The within-stint score rarely measures transfer, and slope estimates move.</b> Only 5 of 51 endurance circuit-classes and 3 of 22 F1 circuits clear a within-stint R² of 0.2 (best: GT3 at Lime Rock, <b>+0.573</b>). The reason is physical: in F1 the median fuel term is −0.053 s/lap against +0.040 for wear, so the net slope a stint shows is 0.030 s/lap against 0.67 s of lap noise. Rebuilt with a slope stable by construction, 16 of 22 F1 circuits and 43 of 50 endurance circuit-classes still could not clear 0.2. Measured directly as a variance component, the slope moves between races at 31 of 45 F1 circuit-compounds (median I² 0.84 [0.66, 0.91]; between-race SD a median 31% [16, 60] of the slope) and at 42 of 51 endurance circuit-classes. Track temperature explains 2% of it. Recoding to the real Pirelli compound (C1–C6), Friday long runs, a temperature term, past-only fitting and a category-wide slope do not establish any gain. The raw GT3-over-prototype difference (+0.164) falls to +0.035 [−0.005, +0.085], p = 0.22, paired within the 9 events that run both: a difference between circuits, not car types.</td>
+- **Fitted tyre slopes rarely carry over to a new season.** Only 5 of 51
+  endurance circuit-classes and 3 of 22 F1 circuits clear a within-stint R² of
+  0.2 (best: GT3 at Lime Rock, +0.573). Inside a stint, fuel burn nearly cancels
+  tyre wear, so there is little signal to transfer.
+  [Report](reports/cross_series/formal_tests.md)
+- **A planner that knows the team's next stop lands close to the team.** Over
+  352 F1 decisions it stops a median of +2 laps [+1, +4] from the pit wall. A
+  rule that only balances tyre age does as well in 7 of 7 classes, so the
+  agreement comes from the horizon and not from the tyre model.
+  [Report](reports/f1/committed_strategy.md)
+- **In endurance racing, the cost of a stop sorts the strategy.** None of the
+  150 race-seasons with a pit loss above 22.5 s is tyre-limited.
+  [Report](reports/cross_series/when_tyres_beat_fuel.md)
 
-<td valign="top"><b>With the strategy held fixed, the planner agrees with teams — and the agreement comes from the horizon.</b> 1,280 replayed first stops. Run to the flag, the planner is +10 laps late in F1 [+8, +11.5], because it answers a different question from a team that already planned a second stop. Holding each team's next stop fixed: <b>+2</b> [+1, +4] over 352 F1 decisions, <b>+3</b> [+2, +4] out of sample with slopes fitted without the decision's season, +1 to +3 across lookbacks and fields. But a ratio-one rule — balance tyre age before the team's next stop, no fitted quantity — ties the full engine's error in 7 of 7 classes. A <a href="paper/prospective_protocol.md">prospective test</a> was frozen before the 2026 São Paulo Grand Prix.</td>
-<td valign="top"><b>The stops carry the compound difference the fit misses.</b> Inverting the time-optimal stop at the lap each team chose gives the wear ratio that would make it optimal: the tyre's age at the stop over the length of the next stint, with no fitted slope in it. Pooled it is 0.77 [0.70, 0.83] against a fitted 1.02. Split by the direction of the change it is <b>0.73</b> [0.68, 0.77] to a harder compound (204 decisions) and <b>1.74</b> [1.43, 2.53] to a softer one (28), on the side of one hardness predicts for 79% of decisions against 48% for the fitted slopes, 64% once each compound gets its own baseline pace: stint lengths carry a compound difference the fitted model resolves only in part. A stop hazard on every lap at risk agrees in sign (0.50 [0.34, 0.77], slopes refitted in every replicate) but cannot separate the directions. Replayed on the 11 already-ingested 2026 races with the frozen models (out of sample, not pre-registered): committed median +1 [−4, +4] over 54 decisions.</td>
-</tr>
-</table>
+<p align="center">
+  <img src="reports/figures/r3_audit_bias.png" alt="Model lap minus team lap, per class" width="70%">
+</p>
 
 **Run to the flag, a rule of thumb sits closer to real practice in 5 of the 7 classes; given the team's next stop, a rule with no fitted quantity ties the optimiser everywhere.**
 
@@ -108,7 +106,7 @@ That replays 1,263 real decisions and prints the table above. About a minute.
 
 ```bash
 python scripts/run_formal_tests.py       # intervals on every headline result
-python scripts/make_headline_figures.py  # the three figures above
+python scripts/make_headline_figures.py  # the headline figures
 streamlit run demo/app.py                # after pip install -r demo/requirements.txt
 ```
 
@@ -133,7 +131,7 @@ weeks of silent drift. The paper contains no numbers of its own: every quantity
 is a macro generated from the artifacts, so the manuscript cannot drift from the
 data.
 
-604 tests, including one file whose only job is to recompute each published
+590 tests, including one file whose only job is to recompute each published
 headline and assert the result appears in the document publishing it.
 
 ## Where the evidence is thin
@@ -176,10 +174,10 @@ machinery.
 src/          degradation, safety_car, simulator, audit, stats, weather, reporting
 scripts/      one per pipeline stage; run_*.py write artifacts, make_*.py write figures
 data/derived/ every committed artifact, one directory per series
-reports/      94 documents, one branch per class, plus figures/ and cross_series/
-paper/        main.tex (no digits) + numbers.tex (generated)
+reports/      128 documents, one branch per class, plus figures/ and cross_series/
+paper/        paper.pdf, main.tex (no digits) + numbers.tex (generated)
 docs/         the website, and the long README
-briefs/       one-page briefs and the FastF1 bug report this project produced
+briefs/       one-page briefs and a FastF1 issue report
 demo/         Streamlit app over the real simulators, driven headlessly by tests
 ```
 

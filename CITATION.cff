@@ -12,30 +12,20 @@ authors:
 repository-code: "https://github.com/mohammedmedjadj/Motorsport-Strategy-Lab"
 url: "https://mohammedmedjadj.github.io/Motorsport-Strategy-Lab/"
 abstract: >-
-  Race-strategy models are typically fitted and validated within one
-  championship, often within one race. This work applies one protocol across
-  four championships and seven car classes — Formula 1, WEC, IMSA and ELMS —
-  and asks two questions the existing literature rarely does: does a fitted
-  degradation model predict a season it has never seen, and does its
-  recommendation resemble what a professional team actually did.
+  Race-strategy models, data and code for Formula 1, WEC, IMSA and ELMS, built
+  from public timing and checked against 1,280 real first pit stops, with the
+  paper "What Formula 1 pit stops reveal about tyre compounds that public lap
+  times do not".
 
-  The within-stint score rarely measures transfer: inside a stint the
-  fuel burned nearly cancels the tyre's wear, so even a slope stable by
-  construction could not reach a within-stint R-squared of 0.2 at 16 of 22
-  Formula 1 circuits, and measured directly as a variance component slope
-  estimates move between races by up to about a third of their mean. Replaying 1,136 real first
-  pit stops with each team's next stop held fixed, a time-optimal planner lands
-  a median of +2 laps from the Formula 1 team, but a rule that
-  only balances tyre age before that stop does as well. Read as
-  an implied wear ratio, teams' stint lengths follow compound hardness in both
-  directions of change (0.73 to a harder compound, 1.74 to a softer one) where
-  the fitted slopes are no better than chance, and only partly better once
-  each compound is given its own baseline pace.
+  Tyre-degradation slopes fitted to public lap times barely separate the dry
+  compounds, because inside a stint the fuel burned nearly cancels the tyre's
+  wear. Read as a replacement decision, the lap a team chose to stop on implies
+  a ratio of the new tyre's wear rate to the old one's. That ratio follows
+  compound hardness in both directions: 0.73 when teams move to a harder
+  compound, 1.74 when they move to a softer one.
 
   Every quantity is measured from published timing or absent; nothing is
-  imputed. Two estimators built for this work were validated on synthetic data
-  and then withdrawn when they failed on real fields, and those withdrawals are
-  described rather than omitted.
+  imputed.
 keywords:
   - motorsport
   - race strategy
