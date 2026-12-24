@@ -202,8 +202,8 @@ Archived on Zenodo, and through it in Software Heritage and OpenAIRE. Two DOIs,
 and they are not interchangeable. Cite
 [`10.5281/zenodo.22726130`](https://doi.org/10.5281/zenodo.22726130) to point at the project — it resolves
 to whatever the newest version is. Cite
-[`10.5281/zenodo.24246810`](https://doi.org/10.5281/zenodo.24246810) when you need the exact state a result
-came from: that one is frozen at v1.3.0 and will not move under you.
+[`10.5281/zenodo.25613780`](https://doi.org/10.5281/zenodo.25613780) when you need the exact state a result
+came from: that one is frozen at v2.0.0 and will not move under you.
 
 GitHub's *Cite this repository* button reads [`CITATION.cff`](CITATION.cff) and
-produces the v1.3.0 citation.
+produces the v2.0.0 citation.

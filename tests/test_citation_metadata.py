@@ -37,7 +37,8 @@ OWN_ZENODO_RECORDS = {
     "22726131",   # v1.0.0, superseded
     "23220846",   # v1.1.0, superseded
     "23845526",   # v1.2.0, superseded
-    "24246810",   # v1.3.0
+    "24246810",   # v1.3.0, superseded
+    "25613780",   # v2.0.0
 }
 
 

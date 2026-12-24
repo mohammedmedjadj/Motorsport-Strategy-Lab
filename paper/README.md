@@ -111,14 +111,14 @@ one, and it is the single easiest thing for a reviewer to catch.
 ## Publication route
 
 **Zenodo.** Each release is archived on Zenodo and carried onward into Software
-Heritage and OpenAIRE. `v1.0.0`, `v1.1.0` and `v1.2.0` keep their
+Heritage and OpenAIRE. `v1.0.0`, `v1.1.0`, `v1.2.0` and `v1.3.0` keep their
 own frozen DOIs, which still resolve; they are simply no longer the ones to cite.
 
 | | |
 |---|---|
 | Concept DOI | [`10.5281/zenodo.22726130`](https://doi.org/10.5281/zenodo.22726130) — resolves to the newest version |
-| v1.3.0 DOI | [`10.5281/zenodo.24246810`](https://doi.org/10.5281/zenodo.24246810) — frozen |
-| Record | <https://zenodo.org/records/24246810> |
+| v2.0.0 DOI | [`10.5281/zenodo.25613780`](https://doi.org/10.5281/zenodo.25613780) — frozen |
+| Record | <https://zenodo.org/records/25613780> |
 
 Which one to use is not a matter of taste. Anything pointing at *the project* —
 the README badge, the site footer, the briefs, the paper's data and code
